@@ -50,7 +50,7 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">TIN HỌC 11</h1>
-                    <p class="text-[11px] sm:text-xs text-slate-500 hidden sm:block truncate">Hệ thống Kiểm tra & Đánh giá Định kỳ</p>
+                    <p class="text-[11px] sm:text-xs text-slate-500 hidden sm:block truncate">Hệ thống Kiểm tra & Đánh giá Thường xuyên</p>
                 </div>
             </div>
 
@@ -84,7 +84,7 @@
                         <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
                         Bài kiểm tra trắc nghiệm trực tuyến
                     </span>
-                    <h2 id="exam-display-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">KIỂM TRA ĐỊNH KỲ TIN HỌC 11</h2>
+                    <h2 id="exam-display-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">KIỂM TRA THƯỜNG XUYÊN TIN HỌC 11</h2>
                     <div class="flex flex-wrap gap-3 text-xs sm:text-sm text-blue-100 mt-4">
                         <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl">
                             <i data-lucide="list-checks" class="w-4 h-4"></i>
@@ -315,7 +315,7 @@
         <section id="view-teacher-dashboard" class="hidden animate-fade-in space-y-6">
             <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Khu vực quản trị</span>
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Khu vực quản trị • Khối 11</span>
                     <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Quản lý Đề thi & Bảng điểm</h2>
                 </div>
 
@@ -425,7 +425,7 @@
             <div id="teacher-tab-bank" class="hidden space-y-6">
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <h3 class="font-bold text-slate-900 text-base">Ngân hàng câu hỏi hiện có</h3>
+                        <h3 class="font-bold text-slate-900 text-base">Ngân hàng câu hỏi Tin học 11 hiện có</h3>
                         <p class="text-xs text-slate-500 mt-0.5">
                             Phần I: <strong id="bank-count-mcq" class="text-blue-600">0</strong> câu (4 lựa chọn) •
                             Phần II: <strong id="bank-count-tf" class="text-indigo-600">0</strong> câu (Đúng/Sai)
@@ -565,11 +565,11 @@
         </div>
     </div>
 
-    <!-- Modal 3: Thêm câu hỏi mới -->
+    <!-- Modal 3: Thêm / Chỉnh sửa câu hỏi -->
     <div id="modal-add-question" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-xl border border-slate-200 my-8 animate-fade-in">
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-                <h3 class="text-lg font-extrabold text-slate-900">Thêm câu hỏi vào ngân hàng</h3>
+                <h3 id="modal-question-title" class="text-lg font-extrabold text-slate-900">Thêm câu hỏi vào ngân hàng</h3>
                 <button onclick="closeModal('modal-add-question')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
@@ -578,7 +578,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Loại câu hỏi</label>
-                        <select id="new-q-type" onchange="toggleNewQuestionFields()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                        <select id="new-q-type" onchange="toggleNewQuestionFields()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white disabled:bg-slate-100 disabled:text-slate-500">
                             <option value="mcq">Phần I: Trắc nghiệm 4 lựa chọn</option>
                             <option value="tf">Phần II: Trắc nghiệm Đúng / Sai (4 ý)</option>
                         </select>
@@ -595,7 +595,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Đoạn mã minh họa (Python / SQL - Tùy chọn)</label>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Đoạn mã minh họa (SQL / Python - Tùy chọn)</label>
                     <textarea id="new-q-code" rows="2" placeholder="Ví dụ: SELECT * FROM HocSinh WHERE Diem >= 8;" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
                 </div>
 
@@ -645,7 +645,7 @@
 
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
                     <button type="button" onclick="closeModal('modal-add-question')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold cursor-pointer">Hủy</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer">Lưu câu hỏi</button>
+                    <button type="submit" id="btn-save-question-modal" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer">Lưu câu hỏi</button>
                 </div>
             </form>
         </div>
@@ -714,7 +714,7 @@
             </div>
             <p class="text-xs text-slate-500 mb-3">Dán mã dự phòng từ máy học sinh (nếu máy học sinh bị rớt mạng lúc nộp bài) để thêm điểm vào bảng tổng hợp.</p>
             <form onsubmit="handleImportBackupCode(event)" class="space-y-4">
-                <textarea id="import-code-input" rows="3" required placeholder="Dán mã kết quả tại đây..."
+                <textarea id="import-code-input" rows="3" required placeholder="Dán mã kết quả tại đây (Ví dụ: TIN11#...)..."
                     class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
                 <div class="flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-import-code')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold cursor-pointer">Hủy</button>
@@ -798,7 +798,7 @@
     <!-- ========================================================= -->
     <script>
         const DEFAULT_EXAM_CONFIG = {
-            title: "KIỂM TRA ĐỊNH KỲ TIN HỌC 11",
+            title: "KIỂM TRA THƯỜNG XUYÊN TIN HỌC 11",
             mcqCount: 16,
             tfCount: 4,
             mcqPoints: 6.0,
@@ -806,74 +806,75 @@
             durationMinutes: 45
         };
 
+        // Ngân hàng câu hỏi mặc định chuẩn chương trình Tin học 11 (CSDL quan hệ & SQL)
         const DEFAULT_MCQ_BANK = [
-            { id: 'mcq_1', topic: 'Hệ điều hành', question: 'Chức năng chính của hệ điều hành là gì?', code: '', options: ['Quản lý tài nguyên phần cứng và phần mềm, cung cấp giao diện làm việc cho người dùng.', 'Chỉ dùng để soạn thảo văn bản và lập bảng tính.', 'Chỉ có nhiệm vụ kết nối máy tính với mạng Internet.', 'Thay thế hoàn toàn bộ nhớ RAM khi máy tính chạy chương trình.'], answer: 0 },
-            { id: 'mcq_2', topic: 'Hệ điều hành', question: 'Hệ điều hành nào sau đây là hệ điều hành mã nguồn mở phổ biến trên máy tính cá nhân?', code: '', options: ['Ubuntu (Linux)', 'Windows 11', 'macOS Sonoma', 'iOS'], answer: 0 },
-            { id: 'mcq_3', topic: 'Phần mềm nguồn mở', question: 'Ưu điểm nổi bật của phần mềm mã nguồn mở so với phần mềm thương mại là gì?', code: '', options: ['Người dùng được tự do sử dụng, nghiên cứu, sửa đổi và chia sẻ mã nguồn.', 'Luôn có giao diện đẹp hơn và không bao giờ phát sinh lỗi.', 'Không cần cài đặt trên hệ điều hành vẫn chạy được.', 'Luôn có đội ngũ hỗ trợ kỹ thuật trực tiếp miễn phí 24/7.'], answer: 0 },
-            { id: 'mcq_4', topic: 'Phần cứng máy tính', question: 'Bộ phận nào được ví như "bộ não" của máy tính, thực hiện các phép tính số học và logic?', code: '', options: ['CPU (Bộ xử lý trung tâm)', 'RAM (Bộ nhớ truy cập ngẫu nhiên)', 'Ổ cứng SSD', 'Card mạng (NIC)'], answer: 0 },
-            { id: 'mcq_5', topic: 'Phần cứng máy tính', question: 'Đặc điểm của bộ nhớ RAM là gì?', code: '', options: ['Lưu trữ dữ liệu tạm thời và sẽ bị mất khi tắt nguồn điện.', 'Lưu trữ dữ liệu vĩnh viễn ngay cả khi ngắt điện.', 'Chỉ cho phép đọc dữ liệu, không thể ghi thêm.', 'Có tốc độ truy xuất chậm hơn ổ đĩa cứng HDD.'], answer: 0 },
-            { id: 'mcq_6', topic: 'Lưu trữ đám mây', question: 'Dịch vụ nào sau đây là dịch vụ lưu trữ dữ liệu trực tuyến (điện toán đám mây)?', code: '', options: ['Google Drive', 'Windows Media Player', 'Paint', 'Calculator'], answer: 0 },
-            { id: 'mcq_7', topic: 'An toàn thông tin', question: 'Biện pháp nào sau đây giúp bảo vệ tài khoản cá nhân trên mạng an toàn nhất?', code: '', options: ['Sử dụng mật khẩu mạnh kết hợp xác thực hai yếu tố (2FA).', 'Đặt mật khẩu là ngày sinh để dễ nhớ.', 'Dùng chung một mật khẩu cho tất cả các tài khoản.', 'Lưu mật khẩu trên máy tính công cộng ở quán Internet.'], answer: 0 },
-            { id: 'mcq_8', topic: 'Cơ sở dữ liệu', question: 'Cơ sở dữ liệu (CSDL) là gì?', code: '', options: ['Một tập hợp các dữ liệu có liên quan với nhau, được lưu trữ có tổ chức trên hệ thống máy tính.', 'Một phần mềm dùng để chỉnh sửa hình ảnh và video.', 'Một thiết bị phần cứng dùng để kết nối mạng LAN.', 'Một trang web chỉ dùng để đọc tin tức trực tuyến.'], answer: 0 },
-            { id: 'mcq_9', topic: 'Cơ sở dữ liệu', question: 'Thuộc tính "Tính không dư thừa" của cơ sở dữ liệu có ý nghĩa gì?', code: '', options: ['Hạn chế tối đa việc lưu trữ trùng lặp dữ liệu giống nhau ở nhiều nơi.', 'Dữ liệu không bao giờ bị xóa khỏi hệ thống.', 'Ai cũng có quyền xem và sửa toàn bộ dữ liệu.', 'Dữ liệu chỉ được lưu trên một bảng duy nhất.'], answer: 0 },
-            { id: 'mcq_10', topic: 'Hệ quản trị CSDL', question: 'Phần mềm nào sau đây là một Hệ quản trị cơ sở dữ liệu (DBMS)?', code: '', options: ['MySQL', 'Microsoft Word', 'Adobe Photoshop', 'Google Chrome'], answer: 0 },
-            { id: 'mcq_11', topic: 'CSDL Quan hệ', question: 'Trong mô hình cơ sở dữ liệu quan hệ, dữ liệu được tổ chức dưới dạng nào?', code: '', options: ['Các bảng (Table) gồm các hàng và các cột.', 'Các tệp âm thanh nối tiếp nhau.', 'Các đoạn văn bản không có cấu trúc.', 'Các thư mục lồng nhau trên ổ đĩa.'], answer: 0 },
-            { id: 'mcq_12', topic: 'CSDL Quan hệ', question: 'Khóa chính (Primary Key) của một bảng trong CSDL quan hệ dùng để làm gì?', code: '', options: ['Xác định duy nhất mỗi bản ghi (hàng) trong bảng đó.', 'Sắp xếp bảng theo thứ tự bảng chữ cái.', 'Mã hóa toàn bộ dữ liệu trong bảng.', 'Xóa tự động các bản ghi cũ.'], answer: 0 },
-            { id: 'mcq_13', topic: 'CSDL Quan hệ', question: 'Khóa ngoài (Foreign Key) trong CSDL quan hệ có vai trò gì?', code: '', options: ['Thiết lập mối liên kết dữ liệu giữa hai bảng với nhau.', 'Thay thế hoàn toàn khóa chính trong mọi bảng.', 'Tăng dung lượng lưu trữ của ổ cứng.', 'Ngăn không cho người dùng truy vấn dữ liệu.'], answer: 0 },
-            { id: 'mcq_14', topic: 'Ngôn ngữ SQL', question: 'Câu lệnh SQL nào sau đây dùng để truy xuất dữ liệu từ bảng HocSinh?', code: '', options: ['SELECT * FROM HocSinh;', 'INSERT INTO HocSinh;', 'DELETE TABLE HocSinh;', 'UPDATE DATABASE HocSinh;'], answer: 0 },
-            { id: 'mcq_15', topic: 'Ngôn ngữ SQL', question: 'Cho câu lệnh SQL sau. Kết quả trả về của câu lệnh này là gì?', code: 'SELECT HoTen, DiemTin FROM HocSinh WHERE DiemTin >= 8.0;', options: ['Danh sách họ tên và điểm Tin của các học sinh có điểm Tin từ 8.0 trở lên.', 'Toàn bộ thông tin của tất cả học sinh trong trường.', 'Xóa các học sinh có điểm Tin dưới 8.0.', 'Cập nhật điểm Tin của tất cả học sinh thành 8.0.'], answer: 0 },
-            { id: 'mcq_16', topic: 'Bảo mật CSDL', question: 'Hành động nào sau đây góp phần bảo mật và an toàn cho hệ cơ sở dữ liệu?', code: '', options: ['Phân quyền truy cập cho từng nhóm người dùng và sao lưu (backup) dữ liệu định kỳ.', 'Cấp quyền quản trị cao nhất (Admin) cho tất cả người dùng.', 'Không bao giờ sao lưu dữ liệu để tiết kiệm bộ nhớ.', 'Chia sẻ công khai mật khẩu đăng nhập hệ quản trị CSDL.'], answer: 0 },
-            { id: 'mcq_17', topic: 'Ngôn ngữ SQL', question: 'Mệnh đề ORDER BY trong câu lệnh SELECT của SQL dùng để làm gì?', code: '', options: ['Sắp xếp kết quả truy vấn theo thứ tự tăng dần hoặc giảm dần.', 'Lọc các bản ghi thỏa mãn điều kiện.', 'Tạo mới một bảng trong cơ sở dữ liệu.', 'Xóa một cột khỏi bảng dữ liệu.'], answer: 0 },
-            { id: 'mcq_18', topic: 'CSDL Quan hệ', question: 'Trong một bảng của CSDL quan hệ, mỗi hàng (Row) còn được gọi là gì?', code: '', options: ['Một bản ghi (Record).', 'Một trường (Field).', 'Một thuộc tính (Attribute).', 'Một kiểu dữ liệu (Data Type).'], answer: 0 }
+            { id: 'mcq_1', topic: 'Cơ sở dữ liệu', question: 'Hệ quản trị cơ sở dữ liệu (HQT CSDL) là gì?', code: '', options: ['Phần mềm cung cấp môi trường thuận lợi và hiệu quả để tạo lập, lưu trữ và khai thác thông tin của CSDL.', 'Một tập hợp các bảng tính Excel lưu trong cùng một thư mục trên máy tính.', 'Thiết bị phần cứng dùng để sao lưu dữ liệu tự động qua mạng Internet.', 'Một ngôn ngữ lập trình bậc cao chỉ dùng để thiết kế giao diện trang web.'], answer: 0 },
+            { id: 'mcq_2', topic: 'Cơ sở dữ liệu', question: 'Ưu điểm nổi bật của việc lưu trữ dữ liệu trong CSDL so với lưu trữ bằng các tệp rời rạc là gì?', code: '', options: ['Giảm thiểu sự dư thừa dữ liệu, đảm bảo tính nhất quán và toàn vẹn dữ liệu.', 'Không bao giờ cần phải sao lưu dự phòng dữ liệu khi hỏng ổ cứng.', 'Tự động sửa lỗi chính tả cho mọi văn bản do người dùng nhập vào.', 'Không cần phân quyền truy cập vì mọi người đều có quyền sửa dữ liệu như nhau.'], answer: 0 },
+            { id: 'mcq_3', topic: 'CSDL Quan hệ', question: 'Trong mô hình cơ sở dữ liệu quan hệ, mỗi hàng (bản ghi) trong một bảng được gọi là gì?', code: '', options: ['Bộ (Tuple / Record).', 'Thuộc tính (Attribute / Field).', 'Khóa ngoại (Foreign Key).', 'Miền giá trị (Domain).'], answer: 0 },
+            { id: 'mcq_4', topic: 'CSDL Quan hệ', question: 'Khóa chính (Primary Key) của một bảng trong CSDL quan hệ có đặc điểm nào sau đây?', code: '', options: ['Xác định duy nhất mỗi bản ghi trong bảng và không được nhận giá trị rỗng (NULL).', 'Có thể chứa nhiều giá trị trùng lặp nhau giữa các bản ghi khác nhau.', 'Bắt buộc phải là trường có kiểu dữ liệu văn bản (TEXT hoặc VARCHAR).', 'Mỗi bảng phải có ít nhất hai khóa chính độc lập nhau.'], answer: 0 },
+            { id: 'mcq_5', topic: 'CSDL Quan hệ', question: 'Khóa ngoài (Foreign Key) được sử dụng trong CSDL quan hệ nhằm mục đích chính gì?', code: '', options: ['Thiết lập mối liên kết tham chiếu giữa hai bảng và đảm bảo toàn vẹn tham chiếu.', 'Mã hóa mật khẩu của người quản trị hệ thống CSDL.', 'Tăng tốc độ khởi động của hệ điều hành trên máy chủ.', 'Sắp xếp tự động các bản ghi theo thứ tự bảng chữ cái.'], answer: 0 },
+            { id: 'mcq_6', topic: 'Ngôn ngữ SQL', question: 'Trong ngôn ngữ truy vấn SQL, câu lệnh nào thuộc nhóm ngôn ngữ định nghĩa dữ liệu (DDL) dùng để tạo một bảng mới?', code: '', options: ['CREATE TABLE', 'SELECT * FROM', 'INSERT INTO', 'UPDATE SET'], answer: 0 },
+            { id: 'mcq_7', topic: 'Ngôn ngữ SQL', question: 'Câu lệnh SQL nào sau đây dùng để truy xuất (lấy) dữ liệu từ một hoặc nhiều bảng?', code: '', options: ['SELECT', 'DELETE', 'ALTER', 'DROP'], answer: 0 },
+            { id: 'mcq_8', topic: 'Ngôn ngữ SQL', question: 'Cho bảng HocSinh(MaHS, HoTen, Lop, DiemTB). Câu lệnh SQL nào lọc ra danh sách học sinh lớp "11A1" có DiemTB từ 8.0 trở lên?', code: '', options: ["SELECT * FROM HocSinh WHERE Lop = '11A1' AND DiemTB >= 8.0;", "SELECT * FROM HocSinh WHERE Lop = '11A1' OR DiemTB >= 8.0;", "UPDATE HocSinh SET Lop = '11A1' WHERE DiemTB >= 8.0;", "DELETE FROM HocSinh WHERE Lop = '11A1' AND DiemTB >= 8.0;"], answer: 0 },
+            { id: 'mcq_9', topic: 'Ngôn ngữ SQL', question: 'Trong câu lệnh SELECT của SQL, mệnh đề ORDER BY có tác dụng gì?', code: '', options: ['Sắp xếp các bản ghi kết quả theo thứ tự tăng dần (ASC) hoặc giảm dần (DESC).', 'Nhóm các bản ghi có cùng giá trị thành từng nhóm để tính toán.', 'Xóa bỏ các bản ghi bị trùng lặp trong bảng dữ liệu gốc.', 'Thay đổi kiểu dữ liệu của một cột trong bảng.'], answer: 0 },
+            { id: 'mcq_10', topic: 'Ngôn ngữ SQL', question: 'Câu lệnh SQL nào dùng để thêm một bản ghi mới vào bảng MonHoc?', code: '', options: ['INSERT INTO MonHoc VALUES (...);', 'ADD RECORD MonHoc VALUES (...);', 'SELECT INTO MonHoc VALUES (...);', 'UPDATE MonHoc ADD (...);'], answer: 0 },
+            { id: 'mcq_11', topic: 'Ngôn ngữ SQL', question: 'Khi thực hiện câu lệnh UPDATE trong SQL mà quên không viết mệnh đề WHERE thì điều gì sẽ xảy ra?', code: '', options: ['Toàn bộ các bản ghi trong bảng đều bị cập nhật theo giá trị mới.', 'Hệ quản trị CSDL tự động xóa sạch toàn bộ bảng đó.', 'Câu lệnh không làm thay đổi bất kỳ bản ghi nào trong bảng.', 'Chỉ bản ghi đầu tiên trong bảng được cập nhật dữ liệu.'], answer: 0 },
+            { id: 'mcq_12', topic: 'Ngôn ngữ SQL', question: 'Cho đoạn truy vấn SQL sau. Kết quả trả về của câu lệnh là gì?', code: 'SELECT COUNT(*) FROM Sach WHERE NamXB >= 2022;', options: ['Tổng số đầu sách có năm xuất bản từ năm 2022 trở về sau.', 'Danh sách tên tất cả các cuốn sách xuất bản trước năm 2022.', 'Tổng giá tiền của các cuốn sách xuất bản năm 2022.', 'Xóa các cuốn sách có năm xuất bản lớn hơn 2022.'], answer: 0 },
+            { id: 'mcq_13', topic: 'Bảo mật CSDL', question: 'Biện pháp nào sau đây giúp bảo vệ an toàn dữ liệu và hạn chế truy cập trái phép vào CSDL?', code: '', options: ['Phân quyền truy cập theo vai trò người dùng, xác thực mật khẩu mạnh và sao lưu định kỳ.', 'Chia sẻ tài khoản quản trị (admin) cho tất cả nhân viên để dễ làm việc.', 'Lưu trữ toàn bộ mật khẩu người dùng dưới dạng văn bản thuần (Plain Text).', 'Tắt toàn bộ tường lửa và phần mềm giám sát truy cập trên máy chủ.'], answer: 0 },
+            { id: 'mcq_14', topic: 'Kiến trúc CSDL', question: 'Trong hệ CSDL khách - chủ (Client - Server), thành phần nào chịu trách nhiệm lưu trữ tập trung CSDL và xử lý các yêu cầu truy vấn gửi tới?', code: '', options: ['Máy chủ CSDL (Database Server).', 'Trình duyệt web trên điện thoại của người dùng.', 'Bàn phím và màn hình của máy trạm.', 'Dây cáp mạng nối giữa các phòng ban.'], answer: 0 },
+            { id: 'mcq_15', topic: 'Ngôn ngữ SQL', question: 'Phép kết nối trong (INNER JOIN) giữa hai bảng A và B trong SQL trả về kết quả nào?', code: '', options: ['Chỉ những bản ghi có giá trị khớp nhau ở cột liên kết trên cả hai bảng A và B.', 'Tất cả bản ghi của bảng A kể cả khi không có bản ghi khớp ở bảng B.', 'Tất cả bản ghi của bảng B kể cả khi không có bản ghi khớp ở bảng A.', 'Hiệu số bản ghi giữa bảng A và bảng B.'], answer: 0 },
+            { id: 'mcq_16', topic: 'Toàn vẹn dữ liệu', question: 'Ràng buộc toàn vẹn NOT NULL khi khai báo một cột trong bảng SQL có ý nghĩa gì?', code: '', options: ['Cột đó bắt buộc phải có giá trị khi thêm hoặc sửa bản ghi, không được để trống.', 'Cột đó chỉ được phép nhận giá trị số nguyên bằng 0.', 'Cột đó tự động tăng giá trị thêm 1 sau mỗi lần nhập.', 'Cột đó không cho phép người dùng chỉnh sửa sau khi đã nhập.'], answer: 0 },
+            { id: 'mcq_17', topic: 'Sao lưu & Phục hồi', question: 'Việc sao lưu (Backup) cơ sở dữ liệu định kỳ nhằm mục đích quan trọng nhất là gì?', code: '', options: ['Khôi phục lại dữ liệu khi xảy ra sự cố hỏng phần cứng, virus tấn công hoặc thao tác nhầm.', 'Giảm dung lượng ổ cứng bằng cách tự động xóa bớt dữ liệu cũ.', 'Tăng tốc độ đường truyền Internet cho máy trạm.', 'Thay thế hoàn toàn việc kiểm tra tính hợp lệ của dữ liệu đầu vào.'], answer: 0 },
+            { id: 'mcq_18', topic: 'Ngôn ngữ SQL', question: 'Trong SQL, từ khóa DISTINCT được đặt ngay sau từ khóa SELECT nhằm mục đích gì?', code: '', options: ['Loại bỏ các dòng kết quả trùng lặp, chỉ giữ lại các giá trị phân biệt.', 'Sắp xếp kết quả truy vấn theo thứ tự giảm dần.', 'Đếm tổng số cột có trong bảng dữ liệu.', 'Giới hạn số lượng bản ghi hiển thị tối đa là 10 dòng.'], answer: 0 }
         ];
 
         const DEFAULT_TF_BANK = [
             {
                 id: 'tf_1',
-                topic: 'Hệ điều hành & Phần mềm',
-                question: 'Khi tìm hiểu về hệ điều hành và phần mềm ứng dụng trên máy tính, một học sinh đưa ra các nhận định sau:',
+                topic: 'Thiết kế CSDL Quan hệ',
+                question: 'Một thư viện trường THPT xây dựng CSDL quản lý mượn trả sách gồm 3 bảng: DocGia(MaDG, HoTen, Lop), Sach(MaSach, TenSach, TacGia), MuonTra(MaPhieu, MaDG, MaSach, NgayMuon, NgayTra). Xét các nhận định sau:',
                 code: '',
                 statements: [
-                    { text: 'Hệ điều hành là môi trường trung gian giúp phần mềm ứng dụng khai thác phần cứng máy tính.', correct: true },
-                    { text: 'Máy tính vẫn có thể chạy các phần mềm soạn thảo văn bản bình thường mà không cần cài hệ điều hành.', correct: false },
-                    { text: 'Phần mềm nguồn mở cho phép cộng đồng cùng tham gia phát triển và cải tiến mã nguồn.', correct: true },
-                    { text: 'Mọi phần mềm miễn phí tải về từ Internet đều là phần mềm mã nguồn mở.', correct: false }
+                    { text: 'Trường MaDG là khóa chính của bảng DocGia và là khóa ngoài trong bảng MuonTra.', correct: true },
+                    { text: 'Một độc giả chỉ được phép mượn tối đa một cuốn sách duy nhất trong suốt năm học do ràng buộc khóa chính.', correct: false },
+                    { text: 'Nếu nhập một bản ghi vào bảng MuonTra với MaSach không tồn tại trong bảng Sach, hệ quản trị CSDL sẽ báo lỗi vi phạm toàn vẹn tham chiếu.', correct: true },
+                    { text: 'Để biết tên độc giả và tên cuốn sách đã mượn, cần thực hiện phép kết nối (JOIN) giữa 3 bảng DocGia, MuonTra và Sach.', correct: true }
                 ]
             },
             {
                 id: 'tf_2',
-                topic: 'Cơ sở dữ liệu quan hệ',
-                question: 'Một trường THPT xây dựng CSDL quản lý thư viện gồm 2 bảng: SACH(MaSach, TenSach, TacGia) và MUONTRA(SoPhieu, MaSach, MaHS, NgayMuon). Xét các phát biểu sau:',
-                code: '',
+                topic: 'Truy vấn dữ liệu với SQL',
+                question: 'Cho bảng DiemThi(MaHS, HoTen, MonHoc, Diem) lưu kết quả kiểm tra của học sinh khối 11. Xét đoạn câu lệnh SQL sau và các phát biểu liên quan:',
+                code: "SELECT HoTen, Diem\nFROM DiemThi\nWHERE MonHoc = 'Tin học' AND Diem >= 8.0\nORDER BY Diem DESC;",
                 statements: [
-                    { text: 'Trường MaSach là khóa chính của bảng SACH vì mỗi cuốn sách có một mã duy nhất.', correct: true },
-                    { text: 'Trong bảng MUONTRA, trường MaSach đóng vai trò là khóa ngoài liên kết với bảng SACH.', correct: true },
-                    { text: 'Trong bảng SACH có thể có hai bản ghi trùng giá trị ở trường MaSach.', correct: false },
-                    { text: 'Việc tách thành nhiều bảng có liên kết giúp hạn chế trùng lặp dữ liệu tên sách và tác giả.', correct: true }
+                    { text: 'Câu lệnh trên hiển thị họ tên và điểm của những học sinh đạt từ 8.0 điểm trở lên ở môn Tin học.', correct: true },
+                    { text: 'Mệnh đề ORDER BY Diem DESC sắp xếp danh sách kết quả theo điểm từ thấp đến cao.', correct: false },
+                    { text: 'Câu lệnh này làm thay đổi dữ liệu gốc đang lưu trong bảng DiemThi.', correct: false },
+                    { text: 'Nếu thay từ khóa AND bằng OR, kết quả sẽ bao gồm cả những học sinh đạt từ 8.0 điểm ở các môn học khác.', correct: true }
                 ]
             },
             {
                 id: 'tf_3',
-                topic: 'Truy vấn SQL',
-                question: 'Cho bảng DIEM(MaHS, HoTen, Lop, DiemHK1) và câu lệnh SQL dưới đây. Hãy xác định tính Đúng/Sai của các nhận định:',
-                code: 'SELECT HoTen, DiemHK1 FROM DIEM WHERE Lop = "11A1" ORDER BY DiemHK1 DESC;',
+                topic: 'Bảo mật & An toàn CSDL',
+                question: 'Trong quá trình vận hành hệ thống CSDL quản lý điểm của nhà trường, người quản trị thực hiện các giải pháp an toàn dữ liệu. Đánh giá tính Đúng/Sai của các nhận định sau:',
+                code: '',
                 statements: [
-                    { text: 'Câu lệnh chỉ hiển thị hai cột là HoTen và DiemHK1.', correct: true },
-                    { text: 'Kết quả chỉ lấy danh sách học sinh thuộc lớp 11A1.', correct: true },
-                    { text: 'Danh sách kết quả được sắp xếp theo điểm tăng dần từ thấp đến cao.', correct: false },
-                    { text: 'Câu lệnh trên làm thay đổi dữ liệu gốc trong bảng DIEM.', correct: false }
+                    { text: 'Giáo viên bộ môn chỉ nên được cấp quyền xem và nhập điểm cho các lớp mình trực tiếp giảng dạy.', correct: true },
+                    { text: 'Học sinh được cấp quyền UPDATE trên bảng điểm để tự chỉnh sửa khi phát hiện sai sót.', correct: false },
+                    { text: 'Sao lưu CSDL sang thiết bị lưu trữ độc lập hoặc đám mây giúp khôi phục dữ liệu khi máy chủ gặp sự cố.', correct: true },
+                    { text: 'Ghi nhật ký truy cập (Log) giúp quản trị viên theo dõi lịch sử thay đổi dữ liệu và phát hiện bất thường.', correct: true }
                 ]
             },
             {
                 id: 'tf_4',
-                topic: 'An toàn & Bảo mật CSDL',
-                question: 'Về việc bảo vệ an toàn dữ liệu và giao tiếp trên không gian mạng, hãy đánh giá các nhận định sau:',
-                code: '',
+                topic: 'Cập nhật dữ liệu trong SQL',
+                question: 'Cho bảng SanPham(MaSP, TenSP, GiaBan, SoLuong) đang lưu trữ thông tin hàng hóa. Xét các câu lệnh thao tác dữ liệu sau:',
+                code: "UPDATE SanPham\nSET GiaBan = GiaBan * 1.1\nWHERE MaSP = 'SP01';",
                 statements: [
-                    { text: 'Sao lưu dự phòng định kỳ giúp khôi phục dữ liệu khi gặp sự cố hỏng ổ cứng hoặc mã độc.', correct: true },
-                    { text: 'Nhận được đường link lạ yêu cầu nhập mật khẩu ngân hàng, người dùng nên bấm vào kiểm tra ngay.', correct: false },
-                    { text: 'Trong hệ quản trị CSDL, phân quyền giúp giới hạn thao tác xem, thêm, sửa, xóa theo từng vai trò.', correct: true },
-                    { text: 'Khi sử dụng Wi-Fi công cộng, nên hạn chế thực hiện các giao dịch tài chính quan trọng.', correct: true }
+                    { text: "Câu lệnh trên tăng giá bán của sản phẩm có mã 'SP01' lên thêm 10%.", correct: true },
+                    { text: 'Từ khóa UPDATE thuộc nhóm ngôn ngữ thao tác dữ liệu (DML) trong SQL.', correct: true },
+                    { text: "Nếu bỏ dòng WHERE MaSP = 'SP01', câu lệnh sẽ báo lỗi cú pháp và không thể chạy.", correct: false },
+                    { text: "Để xóa sản phẩm 'SP01' khỏi bảng, ta dùng câu lệnh DELETE FROM SanPham WHERE MaSP = 'SP01';", correct: true }
                 ]
             }
         ];
@@ -895,6 +896,7 @@
         let teacherPassword = localStorage.getItem(STORAGE_KEYS.TEACHER_PASS) || '123456';
         let isTeacherAuthenticated = false;
         let pendingDeleteAction = null;
+        let editingQuestionTarget = null;
 
         let currentExam = {
             studentName: '',
@@ -909,6 +911,7 @@
             lastResult: null
         };
 
+        // Cấu hình Firebase đồng bộ trực tuyến thời gian thực cho Tin học 11
         const firebaseConfig = {
             apiKey: "AIzaSyBkx78ToQ05Ku0EuSGTBeAzOtum5BkU3Vs",
             authDomain: "kiem-tra-dinh-ky.firebaseapp.com",
@@ -1843,9 +1846,14 @@
                                 `).join('')}
                             </div>
                         </div>
-                        <button onclick="deleteQuestion('mcq', '${q.id}')" title="Xóa câu hỏi" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
+                        <div class="flex flex-col sm:flex-row items-center gap-1 shrink-0">
+                            <button onclick="openEditQuestionModal('mcq', '${q.id}')" title="Sửa câu hỏi & đáp án" class="p-2 rounded-xl text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="deleteQuestion('mcq', '${q.id}')" title="Xóa câu hỏi" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
                     </div>
                 `).join('');
             }
@@ -1873,9 +1881,14 @@
                                 `).join('')}
                             </div>
                         </div>
-                        <button onclick="deleteQuestion('tf', '${q.id}')" title="Xóa câu hỏi" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
+                        <div class="flex flex-col sm:flex-row items-center gap-1 shrink-0">
+                            <button onclick="openEditQuestionModal('tf', '${q.id}')" title="Sửa câu hỏi & đáp án" class="p-2 rounded-xl text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="deleteQuestion('tf', '${q.id}')" title="Xóa câu hỏi" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
                     </div>
                 `).join('');
             }
@@ -1912,13 +1925,70 @@
         }
 
         function openAddQuestionModal() {
+            editingQuestionTarget = null;
+            document.getElementById('modal-question-title').textContent = 'Thêm câu hỏi vào ngân hàng';
+            document.getElementById('btn-save-question-modal').textContent = 'Lưu câu hỏi';
+
+            const typeSelect = document.getElementById('new-q-type');
+            typeSelect.disabled = false;
+            typeSelect.value = 'mcq';
+            toggleNewQuestionFields();
+
+            document.getElementById('new-q-topic').value = 'Cơ sở dữ liệu & SQL';
             document.getElementById('new-q-text').value = '';
             document.getElementById('new-q-code').value = '';
+
+            const defaultRadio = document.querySelector('input[name="new-q-correct"][value="0"]');
+            if (defaultRadio) defaultRadio.checked = true;
+
             for (let i = 0; i < 4; i++) {
                 document.getElementById(`new-q-opt-${i}`).value = '';
                 document.getElementById(`new-tf-text-${i}`).value = '';
+                document.getElementById(`new-tf-ans-${i}`).value = 'true';
             }
             document.getElementById('modal-add-question').classList.remove('hidden');
+            safeRefreshIcons();
+        }
+
+        function openEditQuestionModal(type, id) {
+            const list = type === 'mcq' ? mcqBank : tfBank;
+            const q = list.find(item => item.id === id);
+            if (!q) {
+                showToast('Không tìm thấy dữ liệu câu hỏi cần sửa!', 'error');
+                return;
+            }
+
+            editingQuestionTarget = { type, id };
+            document.getElementById('modal-question-title').textContent =
+                type === 'mcq' ? 'Chỉnh sửa câu hỏi Phần I (4 lựa chọn)' : 'Chỉnh sửa câu hỏi Phần II (Đúng / Sai)';
+            document.getElementById('btn-save-question-modal').textContent = 'Cập nhật thay đổi';
+
+            const typeSelect = document.getElementById('new-q-type');
+            typeSelect.value = type;
+            typeSelect.disabled = true;
+            toggleNewQuestionFields();
+
+            document.getElementById('new-q-topic').value = q.topic || '';
+            document.getElementById('new-q-text').value = q.question || '';
+            document.getElementById('new-q-code').value = q.code || '';
+
+            if (type === 'mcq') {
+                for (let i = 0; i < 4; i++) {
+                    document.getElementById(`new-q-opt-${i}`).value = (q.options && q.options[i]) ? q.options[i] : '';
+                }
+                const correctIdx = typeof q.answer === 'number' ? q.answer : 0;
+                const radio = document.querySelector(`input[name="new-q-correct"][value="${correctIdx}"]`);
+                if (radio) radio.checked = true;
+            } else {
+                for (let i = 0; i < 4; i++) {
+                    const stmt = (q.statements && q.statements[i]) ? q.statements[i] : { text: '', correct: true };
+                    document.getElementById(`new-tf-text-${i}`).value = stmt.text || '';
+                    document.getElementById(`new-tf-ans-${i}`).value = stmt.correct ? 'true' : 'false';
+                }
+            }
+
+            document.getElementById('modal-add-question').classList.remove('hidden');
+            safeRefreshIcons();
         }
 
         function toggleNewQuestionFields() {
@@ -1934,7 +2004,7 @@
 
         async function handleAddQuestion(e) {
             e.preventDefault();
-            const type = document.getElementById('new-q-type').value;
+            const type = editingQuestionTarget ? editingQuestionTarget.type : document.getElementById('new-q-type').value;
             const topic = document.getElementById('new-q-topic').value.trim();
             const question = document.getElementById('new-q-text').value.trim();
             const code = document.getElementById('new-q-code').value.trim();
@@ -1946,7 +2016,15 @@
                     return;
                 }
                 const answer = parseInt(document.querySelector('input[name="new-q-correct"]:checked').value, 10);
-                mcqBank.push({ id: 'mcq_' + Date.now(), topic, question, code, options, answer });
+
+                if (editingQuestionTarget) {
+                    const idx = mcqBank.findIndex(item => item.id === editingQuestionTarget.id);
+                    if (idx !== -1) {
+                        mcqBank[idx] = { ...mcqBank[idx], topic, question, code, options, answer };
+                    }
+                } else {
+                    mcqBank.push({ id: 'mcq_' + Date.now(), topic, question, code, options, answer });
+                }
                 localStorage.setItem(STORAGE_KEYS.MCQ_BANK, JSON.stringify(mcqBank));
             } else {
                 const statements = [0, 1, 2, 3].map(i => ({
@@ -1957,15 +2035,32 @@
                     showToast('Vui lòng nhập đầy đủ cả 4 mệnh đề a, b, c, d!', 'error');
                     return;
                 }
-                tfBank.push({ id: 'tf_' + Date.now(), topic, question, code, statements });
+
+                if (editingQuestionTarget) {
+                    const idx = tfBank.findIndex(item => item.id === editingQuestionTarget.id);
+                    if (idx !== -1) {
+                        tfBank[idx] = { ...tfBank[idx], topic, question, code, statements };
+                    }
+                } else {
+                    tfBank.push({ id: 'tf_' + Date.now(), topic, question, code, statements });
+                }
                 localStorage.setItem(STORAGE_KEYS.TF_BANK, JSON.stringify(tfBank));
             }
+
+            const wasEditing = Boolean(editingQuestionTarget);
+            editingQuestionTarget = null;
+            document.getElementById('new-q-type').disabled = false;
 
             await syncSettingsToCloud();
             closeModal('modal-add-question');
             renderQuestionBank();
             updateHomeDisplay();
-            showToast('Đã thêm câu hỏi mới và đồng bộ lên hệ thống!', 'success');
+            showToast(
+                wasEditing
+                    ? 'Đã cập nhật câu hỏi & đáp án và đồng bộ trực tuyến!'
+                    : 'Đã thêm câu hỏi mới và đồng bộ lên hệ thống!',
+                'success'
+            );
         }
 
         async function deleteQuestion(type, id) {
@@ -1982,6 +2077,9 @@
             showToast('Đã xóa câu hỏi khỏi ngân hàng!', 'info');
         }
 
+        // =========================================================
+        // BỘ PHÂN TÍCH WORD THÔNG MINH (NHẬN DIỆN CẢ ĐÁP ÁN TÔ ĐỎ)
+        // =========================================================
         let lastPastedWordHtml = '';
 
         function clearDetectedRedHtml() {
@@ -2075,7 +2173,7 @@
             if (type === 'auto') {
                 guideEl.innerHTML = `
                     <strong class="text-indigo-900 block mb-1">Dán trực tiếp từ file Word (Tự nhận diện cả đáp án tô chữ màu đỏ!):</strong>
-                    • Mở file Word trên máy tính (VD: <code>KHOI11_Chung.docx</code>) $\rightarrow$ bấm <strong>Ctrl+A</strong> $\rightarrow$ <strong>Ctrl+C</strong> rồi dán thẳng (<strong>Ctrl+V</strong>) vào ô bên dưới.<br>
+                    • Mở file Word đề cương/kiểm tra trên máy tính → bấm <strong>Ctrl+A</strong> → <strong>Ctrl+C</strong> rồi dán thẳng (<strong>Ctrl+V</strong>) vào ô bên dưới.<br>
                     • <strong>Câu 4 lựa chọn:</strong> Tự động bắt các phương án được <strong>tô chữ màu đỏ</strong> trong Word làm đáp án đúng (hoặc đọc dòng <code>Đáp án: B</code> nếu có).<br>
                     • <strong>Câu Đúng/Sai:</strong> Bắt đầu bằng <code>Câu ...</code>, 4 ý <code>a) b) c) d)</code> và dòng <code>Đáp án: SĐSĐ</code> hoặc <code>DA: ĐĐSĐ</code>.
                 `;
@@ -2085,13 +2183,13 @@
                     <strong class="text-indigo-900 block mb-1">Mẫu Phần I (4 lựa chọn - Tự bắt đáp án tô màu đỏ từ Word):</strong>
                     • Dán trực tiếp từ Word (các đáp án đúng tô chữ đỏ sẽ tự động được nhận diện) hoặc kèm dòng <code>Đáp án: A</code>.
                 `;
-                textarea.placeholder = "Câu 1 (NB). Một trong những rủi ro khi sử dụng Internet không đúng cách là gì?\nA. Tăng khả năng ghi nhớ\nB. Mất thông tin cá nhân\nC. Nâng cao thể lực\nD. Học tập hiệu quả hơn";
+                textarea.placeholder = "Câu 1 (NB). Khóa chính của một bảng là gì?\nA. Trường xác định duy nhất mỗi bản ghi và không rỗng\nB. Trường có giá trị trùng lặp\nC. Trường kiểu văn bản\nD. Trường khóa ngoại";
             } else {
                 guideEl.innerHTML = `
                     <strong class="text-indigo-900 block mb-1">Mẫu Phần II Đúng/Sai (hỗ trợ cả định dạng Word DA: ĐĐSĐ & dấu | Đúng):</strong>
                     • Bắt đầu bằng <code>Câu ...</code>, 4 ý <code>a) b) c) d)</code> và dòng <code>Đáp án: ĐĐSĐ</code> (hoặc <code>DA: SĐSĐ</code>).
                 `;
-                textarea.placeholder = "Câu hỏi 12 (TH): Xác định các nhận định sau là Đúng (Đ) hay Sai (S).\na) “Hãy chậm lại” giúp người dùng không bị kẻ xấu gây áp lực tâm lí.\nb) “Kiểm tra ngay” là việc xác minh thông tin người gửi.\nc) Chỉ cần áp dụng một trong ba nguyên tắc là tránh được mọi lừa đảo.\nd) “Dừng lại, không gửi” giúp hạn chế cung cấp thông tin cá nhân.\nDA: ĐĐSĐ";
+                textarea.placeholder = "Câu hỏi 12 (TH): Cho bảng NhanVien(MaNV, HoTen, Luong). Xác định các nhận định sau là Đúng (Đ) hay Sai (S).\na) MaNV nên được chọn làm khóa chính.\nb) Câu lệnh SELECT * FROM NhanVien; dùng để xóa toàn bộ dữ liệu.\nc) Trường Luong nên dùng kiểu số nguyên hoặc số thực.\nd) Có thể thêm nhân viên mới bằng lệnh INSERT INTO.\nĐáp án: ĐSĐĐ";
             }
         }
 
@@ -2111,11 +2209,11 @@
             const textarea = document.getElementById('bulk-import-text');
             clearDetectedRedHtml();
             if (type === 'mcq') {
-                textarea.value = `Câu 1 (NB). Hệ điều hành nào sau đây là phần mềm nguồn mở?\nA. Windows 11\nB. macOS\nC. Ubuntu Linux\nD. iOS\nĐáp án: C\n\nCâu 2 (TH). Câu lệnh SQL nào dùng để truy vấn dữ liệu?\nA. INSERT INTO\nB. SELECT\nC. UPDATE\nD. DELETE\nĐáp án: B`;
+                textarea.value = `Câu 1 (NB). Câu lệnh SQL nào dùng để tạo một bảng mới trong cơ sở dữ liệu?\nA. SELECT TABLE\nB. CREATE TABLE\nC. INSERT TABLE\nD. UPDATE TABLE\nĐáp án: B\n\nCâu 2 (TH). Mệnh đề nào trong câu lệnh SELECT dùng để lọc các bản ghi thỏa mãn điều kiện?\nA. ORDER BY\nB. GROUP BY\nC. WHERE\nD. FROM\nĐáp án: C`;
             } else if (type === 'tf') {
-                textarea.value = `Câu hỏi 11 (NB): Theo nội dung bài Giao tiếp an toàn trên Internet, hãy xác định các nhận định sau là Đúng (Đ) hay Sai (S).\na) Internet chỉ mang lại lợi ích và hầu như không có rủi ro cho người sử dụng.\nb) Người dùng Internet có thể gặp nguy cơ bị lừa đảo và mất thông tin cá nhân.\nc) Giao tiếp trên mạng không cần tuân thủ quy tắc ứng xử vì là môi trường ảo.\nd) Sử dụng Internet không đúng cách có thể ảnh hưởng xấu đến sức khỏe và tinh thần.\nĐáp án: SĐSĐ`;
+                textarea.value = `Câu hỏi 11 (NB): Khi tìm hiểu về hệ quản trị CSDL quan hệ, hãy xác định các nhận định sau là Đúng (Đ) hay Sai (S).\na) Mỗi bảng trong CSDL quan hệ có thể có nhiều khóa chính khác nhau.\nb) Khóa chính không được phép nhận giá trị rỗng (NULL).\nc) Khóa ngoài dùng để liên kết dữ liệu giữa hai bảng.\nd) Ngôn ngữ SQL chỉ dùng để xóa dữ liệu, không thể truy vấn tìm kiếm.\nĐáp án: SĐĐS`;
             } else {
-                textarea.value = `BÀI 9 - GIAO TIẾP AN TOÀN TRÊN INTERNET\nCâu 1 (NB). Một trong những rủi ro khi sử dụng Internet không đúng cách là gì?\nA. Tăng khả năng ghi nhớ\nB. Mất thông tin cá nhân\nC. Nâng cao thể lực\nD. Học tập hiệu quả hơn\nĐáp án: B\n\nCâu hỏi 11 (NB): Theo nội dung bài Giao tiếp an toàn trên Internet, hãy xác định các nhận định sau là Đúng (Đ) hay Sai (S).\na) Internet chỉ mang lại lợi ích và hầu như không có rủi ro cho người sử dụng.\nb) Người dùng Internet có thể gặp nguy cơ bị lừa đảo và mất thông tin cá nhân.\nc) Giao tiếp trên mạng không cần tuân thủ quy tắc ứng xử vì là môi trường ảo.\nd) Sử dụng Internet không đúng cách có thể ảnh hưởng xấu đến sức khỏe và tinh thần.\nĐáp án: SĐSĐ`;
+                textarea.value = `BÀI 15. CƠ SỞ DỮ LIỆU QUAN HỆ\nCâu 1 (NB). Trong mô hình CSDL quan hệ, mỗi hàng của bảng được gọi là gì?\nA. Thuộc tính\nB. Bộ (bản ghi)\nC. Khóa ngoại\nD. Miền giá trị\nĐáp án: B\n\nCâu hỏi 11 (NB): Khi tìm hiểu về hệ quản trị CSDL quan hệ, hãy xác định các nhận định sau là Đúng (Đ) hay Sai (S).\na) Mỗi bảng trong CSDL quan hệ có thể có nhiều khóa chính khác nhau.\nb) Khóa chính không được phép nhận giá trị rỗng (NULL).\nc) Khóa ngoài dùng để liên kết dữ liệu giữa hai bảng.\nd) Ngôn ngữ SQL chỉ dùng để xóa dữ liệu, không thể truy vấn tìm kiếm.\nĐáp án: SĐĐS`;
             }
         }
 
@@ -2128,7 +2226,7 @@
 
             let normalized = rawText
                 .replace(/\r\n/g, '\n')
-                .replace(/([^\n])((?:BÀI|Bài)\s+\d+[^\n]*)/g, '$1\n$2')
+                .replace(/([^\n])((?:BÀI|Bài|CHỦ ĐỀ|Chủ đề)\s+[A-Z0-9]+[^\n]*)/g, '$1\n$2')
                 .replace(/([^\n])(Câu(?:\s+hỏi)?\s*\d+\s*(?:\([^)]+\))?\s*[:.])/g, '$1\n$2')
                 .replace(/([^\n])((?:Đáp\s*án|DA)\s*[:.]\s*[ĐDSsA-Da-d]{1,4})/gi, '$1\n$2');
 
@@ -2142,7 +2240,7 @@
                 if (!trimmed) return;
                 if (/^(?:ĐỀ CƯƠNG|Top of Form|Bottom of Form)/i.test(trimmed)) return;
 
-                if (/^(?:BÀI|Bài)\s+\d+/i.test(trimmed)) {
+                if (/^(?:BÀI|Bài|CHỦ ĐỀ|Chủ đề)\s+[A-Z0-9]+/i.test(trimmed)) {
                     currentTopic = trimmed;
                     return;
                 }
